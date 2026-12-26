@@ -68,9 +68,7 @@ build_verilator() {
         -j 0 \
         --timing \
         --autoflush \
-        --trace-fst \
-        --trace-threads 2 \
-        --trace-structs \
+        ${VERILATOR_TRACE---trace-fst --trace-threads 2 --trace-structs} \
         --unroll-count 1 \
         --unroll-stmts 1 \
         --x-assign fast \
