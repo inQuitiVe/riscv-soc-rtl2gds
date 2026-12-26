@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  soc:
+    # The whole SoC in Verilator runs the software tests.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gcc-riscv64-unknown-elf
+      - run: verilator/test_all.sh --jobs 4
+      - if: failure()
+        run: tail -n 40 verilator/*.log
+
+  arithmetic:
+    # The adder is proven, the multiplier is checked for all 2^32 operand pairs.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - run: verify/run.sh --jobs 4
