@@ -8,6 +8,24 @@
 // header files for the two interconnect types used in Croc
 `include "obi/typedef.svh"
 
+// Design-space knobs. The defaults are the chip that goes to layout; the sweeps in yosys/
+// override them with +define+CUSTOM_<name>=<value> in the file list.
+`ifndef CUSTOM_SRAM_BANKS
+  `define CUSTOM_SRAM_BANKS 1
+`endif
+`ifndef CUSTOM_SRAM_DEPTH
+  `define CUSTOM_SRAM_DEPTH 1024
+`endif
+`ifndef CUSTOM_RV32M
+  `define CUSTOM_RV32M 2
+`endif
+`ifndef CUSTOM_RV32B
+  `define CUSTOM_RV32B 0
+`endif
+`ifndef CUSTOM_GPIO_COUNT
+  `define CUSTOM_GPIO_COUNT 8
+`endif
+
 /// Package for croc configuration, address map and interconnect types
 package croc_pkg;
   //////////////////////
@@ -41,6 +59,17 @@ package croc_pkg;
   /// Core type identifier reported in the SoC info register:
   /// 3'b000=CVE2, 3'b001=Ibex, 3'b111=custom, others are reserved
   localparam int unsigned CoreId        = 0;
+  /// Multiply/divide unit of the core, as cve2_pkg::rv32m_e (0 none, 1 slow, 2 fast, 3 single-cycle)
+  localparam int unsigned CoreRV32M     = `CUSTOM_RV32M;
+  /// Bit-manipulation unit of the core, as cve2_pkg::rv32b_e (0 none, 1 balanced, 2 OTEarlGrey, 3 full)
+  localparam int unsigned CoreRV32B     = `CUSTOM_RV32B;
+
+
+  ////////////////////////
+  // Pad Configuration  //
+  ////////////////////////
+  /// Number of GPIO pads on the chip
+  localparam int unsigned ChipGpioCount = `CUSTOM_GPIO_COUNT;
 
 
   ////////////////////////
@@ -50,9 +79,9 @@ package croc_pkg;
   // and then make sure it is implemented as an option in tc_sram_impl.sv
 
   /// Number of SRAM banks, each bank has its own OBI port (accessible in parallel)
-  localparam int unsigned NumSramBanks      = 32'd2;
+  localparam int unsigned NumSramBanks      = `CUSTOM_SRAM_BANKS;
   /// Number of 32-bit words per SRAM bank, determines the depth of each SRAM bank
-  localparam int unsigned SramBankNumWords  = 512;
+  localparam int unsigned SramBankNumWords  = `CUSTOM_SRAM_DEPTH;
 
 
   //////////////////////
@@ -84,13 +113,34 @@ package croc_pkg;
     XbarBank0  = 3
   } croc_xbar_outputs_e;
 
+  /// Base address of the SRAM region (first bank starts here).
+  localparam bit [31:0] SramBaseAddr      = 32'h1000_0000;
+  /// Byte span of one SRAM bank (32-bit words => 4 bytes each).
+  localparam bit [31:0] SramBankSizeBytes = SramBankNumWords * 32'd4;
+
+  /// Number of address-map rules for the main crossbar: the two fixed regions
+  /// (peripherals, user) plus one rule per SRAM bank.
+  localparam int unsigned NumCrocAddrRules = 2 + NumSramBanks;
+
+  /// Build the crossbar address map. The SRAM-bank rules are generated from
+  /// NumSramBanks / SramBankNumWords so the map scales automatically, instead of
+  /// being hardcoded for a fixed number and size of banks.
+  function automatic addr_map_rule_t [NumCrocAddrRules-1:0] gen_croc_addr_map();
+    addr_map_rule_t [NumCrocAddrRules-1:0] map;
+    map[0] = '{ idx: XbarPeriph, start_addr: 32'h0000_0000, end_addr: 32'h1000_0000 };
+    map[1] = '{ idx: XbarUser,   start_addr: 32'h2000_0000, end_addr: 32'h8000_0000 };
+    for (int unsigned b = 0; b < NumSramBanks; b++) begin
+      map[2 + b] = '{
+        idx:        XbarBank0 + b,
+        start_addr: SramBaseAddr +  b      * SramBankSizeBytes,
+        end_addr:   SramBaseAddr + (b + 1) * SramBankSizeBytes
+      };
+    end
+    return map;
+  endfunction
+
   /// Address map given to the main crossbar
-  localparam addr_map_rule_t [3:0] CrocAddrMap = '{
-    '{ idx: XbarPeriph,  start_addr: 32'h0000_0000, end_addr: 32'h1000_0000 },
-    '{ idx: XbarUser,    start_addr: 32'h2000_0000, end_addr: 32'h8000_0000 },
-    '{ idx: XbarBank0,   start_addr: 32'h1000_0000, end_addr: 32'h1000_0800 },
-    '{ idx: XbarBank0+1, start_addr: 32'h1000_0800, end_addr: 32'h1000_1000 }
-  };
+  localparam addr_map_rule_t [NumCrocAddrRules-1:0] CrocAddrMap = gen_croc_addr_map();
 
   // +1 for additional OBI error
   localparam int unsigned NumXbarSubordinates = $size(CrocAddrMap) + 1;

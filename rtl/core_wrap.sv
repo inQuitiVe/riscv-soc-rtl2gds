@@ -37,7 +37,12 @@
 //   Do not route CV-X-IF through the SoC hierarchy; the types are CVE2-specific and the tight
 //   coupling belongs at the core boundary, not in user_domain.
 
-module core_wrap import croc_pkg::*; #() (
+module core_wrap import croc_pkg::*; #(
+  // CPU ISA-extension selectors, forwarded to the CVE2 core (see cve2_pkg enums).
+  // Cast to the core's enum type at the instantiation below.
+  parameter int unsigned RV32MParam = croc_pkg::CoreRV32M,
+  parameter int unsigned RV32BParam = croc_pkg::CoreRV32B
+) (
   input  logic clk_i,
   input  logic rst_ni,
   input  logic test_enable_i,
@@ -114,8 +119,8 @@ module core_wrap import croc_pkg::*; #() (
     .MHPMCounterNum   ( 0                   ),
     .MHPMCounterWidth ( 40                  ),
     .RV32E            ( 0                   ),
-    .RV32M            ( cve2_pkg::RV32MNone ),
-    .RV32B            ( cve2_pkg::RV32BNone ),
+    .RV32M            ( cve2_pkg::rv32m_e'(RV32MParam) ),
+    .RV32B            ( cve2_pkg::rv32b_e'(RV32BParam) ),
     .DbgTriggerEn     ( 1'b1                ),
     .DbgHwBreakNum    ( 1                   ),
     .XInterface       ( 1'b0                )

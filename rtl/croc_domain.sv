@@ -7,7 +7,10 @@
 
 module croc_domain import croc_pkg::*; #(
   parameter int unsigned GpioCount = 16,
-  parameter int unsigned NumExternalIrqs = 4
+  parameter int unsigned NumExternalIrqs = 4,
+  parameter int unsigned RV32MParam = croc_pkg::CoreRV32M,
+  parameter int unsigned RV32BParam = croc_pkg::CoreRV32B,
+  parameter int unsigned NumSramBanks = croc_pkg::NumSramBanks
 ) (
   input  logic      clk_i,
   input  logic      rst_ni,
@@ -218,6 +221,8 @@ module croc_domain import croc_pkg::*; #(
   // Core
   // -----------------
   core_wrap #(
+    .RV32MParam(RV32MParam),
+    .RV32BParam(RV32BParam)
   ) i_core_wrap (
     .clk_i,
     .rst_ni,

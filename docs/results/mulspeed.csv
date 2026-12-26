@@ -1,0 +1,5 @@
+name,RV32M,march,cycles_8x8_matrix_product
+m_none,0,rv32i_zicsr,85813
+m_slow,1,rv32im_zicsr,17194
+m_fast,2,rv32im_zicsr,8922
+m_single_cycle,3,rv32im_zicsr,7898

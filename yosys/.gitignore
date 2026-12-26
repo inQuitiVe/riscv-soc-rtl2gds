@@ -3,3 +3,5 @@ out
 WORK
 tmp
 *.log
+sweep_runs
+__pycache__

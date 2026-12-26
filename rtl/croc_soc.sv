@@ -6,7 +6,9 @@
 // - Philippe Sauter <phsauter@iis.ee.ethz.ch>
 
 module croc_soc import croc_pkg::*; #(
-  parameter int unsigned GpioCount = 16
+  parameter int unsigned GpioCount = 16,
+  parameter int unsigned RV32MParam = croc_pkg::CoreRV32M,
+  parameter int unsigned RV32BParam = croc_pkg::CoreRV32B
 ) (
   input  logic clk_i,
   input  logic rst_ni,
@@ -52,7 +54,9 @@ logic [      GpioCount-1:0] gpio_in_sync;
 
 croc_domain #(
   .GpioCount       ( GpioCount       ),
-  .NumExternalIrqs ( NumExternalIrqs )
+  .NumExternalIrqs ( NumExternalIrqs ),
+  .RV32MParam( RV32MParam ),
+  .RV32BParam( RV32BParam )
 ) i_croc (
   .clk_i,
   .rst_ni ( synced_rst_n ),

@@ -1,0 +1,9 @@
+metric,value,unit,report
+synthesized_area,1588178,um2,yosys/reports/croc_area.rpt
+placed_cells_without_fill,37215,cells,openroad/out/croc.def
+sram_macros,1,macros,openroad/out/croc.def
+signal_wire_length,1752986,um,openroad/logs/04_routing.log
+drc_violations,0,violations,openroad/reports/04_croc_route_drc.rpt
+setup_slack_100mhz_typical,0.27,ns,openroad/reports/06_croc.extracted.rpt
+hold_slack_fast,0.07,ns,openroad/reports/06_croc.extracted.rpt
+power_100mhz_typical,38.4,mW,openroad/reports/06_croc.extracted.rpt

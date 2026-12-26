@@ -21,6 +21,13 @@ set abc_script [processAbcScript scripts/abc-opt.script]
 source scripts/init_tech.tcl
 
 yosys plugin -i slang.so
+
+# The generated multiplier and adder are Verilog written by Yosys, which yosys-slang
+# cannot read. Load them first; --ignore-unknown-modules below leaves their instances
+# in place and hierarchy links them.
+yosys read_verilog ../rtl/vlsiffra/vlsiffra_mult16u.v
+yosys read_verilog ../rtl/vlsiffra/vlsiffra_add34u.v
+
 # default from yosys_common.tcl: top_design=croc_chip; sv_flist=./croc.flist
 yosys read_slang --top $top_design -f $sv_flist \
         --compat-mode --keep-hierarchy \
@@ -71,6 +78,10 @@ yosys hierarchy -top $top_design
 yosys check
 yosys proc
 yosys tee -q -o "${rep_dir}/${proj_name}_elaborated.rpt" stat
+yosys design -save pre_flat_stat
+yosys flatten
+yosys tee -q -o "${rep_dir}/${proj_name}_rtl_flat.rpt" stat
+yosys design -load pre_flat_stat
 yosys write_verilog -norename -noexpr -attr2comment ${tmp_dir}/${proj_name}_yosys_elaborated.v
 
 # synth - coarse:
@@ -82,7 +93,7 @@ yosys wreduce
 yosys peepopt
 yosys opt_clean
 yosys opt -full
-yosys booth
+yosys $arith_pass
 yosys share
 yosys opt
 yosys memory -nomap
@@ -166,4 +177,3 @@ yosys tee -q -o "${rep_dir}/${proj_name}_area_logic.rpt" stat -top $top_design {
 
 # final netlist
 yosys write_verilog -noattr -noexpr -nohex -nodec ${out_dir}/${proj_name}_yosys.v
-
