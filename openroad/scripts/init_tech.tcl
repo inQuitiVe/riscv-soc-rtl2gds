@@ -66,7 +66,16 @@ foreach file [glob -directory $pdk_sram_lef RM_IHPSG13*.lef] {
 }
 
 # Set layers used for estimate_parasitics
+# Resistance (kOhm/um) and capacitance (pF/um) per layer, as the PDK fits them to extracted layouts
+# (LAYERS_RC in libs.tech/librelane/config.tcl). The values in the tech LEF give about half this
+# capacitance, and timing repair then stops before the real wires meet the clock.
 proc setDefaultParasitics {} {
+	foreach {layer res cap} {
+		Metal2 2.53519E-03 1.69121E-04
+		Metal3 1.54329E-03 1.82832E-04
+		Metal4 6.31424E-04 1.66454E-04
+		Metal5 6.84051E-04 8.57431E-05
+	} { set_layer_rc -layer $layer -resistance $res -capacitance $cap }
 	set_wire_rc -clock -layer Metal3
 	set_wire_rc -signal -layer Metal3
 }

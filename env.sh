@@ -62,8 +62,11 @@ elif [[ -d "${CROC_ROOT}/ihp13/pdk" ]]; then
     export PDK_DIR_GDS_IOS="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_io/gds"
     export PDK_DIR_GDS_BOND="$CROC_ROOT/ihp13/bondpad/gds"
 
-    # Apply PDK patches required for filling
-    if [ ! -f ${CROC_ROOT}/ihp13/pdk.patched ]; then
+    # Apply PDK patches required for filling. Only a git checkout of the PDK can be patched;
+    # the PDK of the tool container is linked in read-only by run_flow.sh.
+    if [ ! -e "${PDK_ROOT}/.git" ]; then
+        echo "[INFO][ENV] PDK is not a git checkout, patches skipped"
+    elif [ ! -f ${CROC_ROOT}/ihp13/pdk.patched ]; then
         git -C ${PDK_ROOT} apply ../patches/0001-Filling-improvements.patch
         touch ${CROC_ROOT}/ihp13/pdk.patched
         echo "[INFO][ENV] Applied all PDK patches"

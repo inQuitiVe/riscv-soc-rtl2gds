@@ -45,12 +45,13 @@ Options:
     --help, -h          Show this help message
     --dry-run, -n       Only print commands instead of executing
     --verbose, -v       Print commands while executing
-    --all               Run entire backend flow (stages 01-05)
+    --all               Run entire backend flow (stages 01-06)
     --floorplan         Stage 01: Initialize, floorplan, and power grid
     --placement         Stage 02: Repair netlist and placement
     --cts               Stage 03: Clock tree synthesis
     --routing           Stage 04: Global and detailed routing
     --finishing         Stage 05: Filler cells and output generation
+    --timing            Stage 06: Timing and power with the wires extracted from the layout
     --run script        Run a script and exit (e.g., scripts/startup.tcl)
     --open script       Open GUI and execute script (e.g., scripts/startup.tcl)
 
@@ -158,12 +159,17 @@ while [[ $# -gt 0 ]]; do
             run_openroad_script "scripts/05_finishing.tcl"
             shift
             ;;
+        --timing)
+            run_openroad_script "scripts/06_timing.tcl"
+            shift
+            ;;
         --all)
             run_openroad_script "scripts/01_floorplan.tcl"
             run_openroad_script "scripts/02_placement.tcl"
             run_openroad_script "scripts/03_cts.tcl"
             run_openroad_script "scripts/04_routing.tcl"
             run_openroad_script "scripts/05_finishing.tcl"
+            run_openroad_script "scripts/06_timing.tcl"
             shift
             ;;
         --run)

@@ -1,6 +1,7 @@
 *.log
 save
 reports
+!reports/*.png
 logs
 out
 IHP_rcx_patterns.rules

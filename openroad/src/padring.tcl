@@ -64,76 +64,76 @@ place_pad -row IO_WEST -location [expr {$westStart - 14*$westPitch}] "pad_vss0" 
 place_pad -row IO_WEST -location [expr {$westStart - 15*$westPitch}] "pad_vdd0"         ; # pin no: 16
 
 ##########################################################################
-# Edge: BOTTOM (left to right)                                           #
+# Edge: BOTTOM (left to right)  — gpio0-7 + 4 extra power pads          #
 ##########################################################################
 set southSpan  [expr {$chipW - 2*$cornerToPad - $padW}]
 set southPitch [expr {floor($southSpan / double($numPadsPerEdge - 1))}]
 set southStart $cornerToPad
 
-place_pad -row IO_SOUTH -location [expr {$southStart +  0*$southPitch}] "pad_vssio1"       ; # pin no:  1
-place_pad -row IO_SOUTH -location [expr {$southStart +  1*$southPitch}] "pad_vddio1"       ; # pin no:  2
-place_pad -row IO_SOUTH -location [expr {$southStart +  2*$southPitch}] "pad_gpio0_io"     ; # pin no:  3
-place_pad -row IO_SOUTH -location [expr {$southStart +  3*$southPitch}] "pad_gpio1_io"     ; # pin no:  4
-place_pad -row IO_SOUTH -location [expr {$southStart +  4*$southPitch}] "pad_gpio2_io"     ; # pin no:  5
-place_pad -row IO_SOUTH -location [expr {$southStart +  5*$southPitch}] "pad_gpio3_io"     ; # pin no:  6
-place_pad -row IO_SOUTH -location [expr {$southStart +  6*$southPitch}] "pad_gpio4_io"     ; # pin no:  7
-place_pad -row IO_SOUTH -location [expr {$southStart +  7*$southPitch}] "pad_gpio5_io"     ; # pin no:  8
-place_pad -row IO_SOUTH -location [expr {$southStart +  8*$southPitch}] "pad_gpio6_io"     ; # pin no:  9
-place_pad -row IO_SOUTH -location [expr {$southStart +  9*$southPitch}] "pad_gpio7_io"     ; # pin no: 10
-place_pad -row IO_SOUTH -location [expr {$southStart + 10*$southPitch}] "pad_gpio8_io"     ; # pin no: 11
-place_pad -row IO_SOUTH -location [expr {$southStart + 11*$southPitch}] "pad_gpio9_io"     ; # pin no: 12
-place_pad -row IO_SOUTH -location [expr {$southStart + 12*$southPitch}] "pad_gpio10_io"    ; # pin no: 13
-place_pad -row IO_SOUTH -location [expr {$southStart + 13*$southPitch}] "pad_gpio11_io"    ; # pin no: 14
-place_pad -row IO_SOUTH -location [expr {$southStart + 14*$southPitch}] "pad_vss1"         ; # pin no: 15
-place_pad -row IO_SOUTH -location [expr {$southStart + 15*$southPitch}] "pad_vdd1"         ; # pin no: 16
+place_pad -row IO_SOUTH -location [expr {$southStart +  0*$southPitch}] "pad_vssio1"    ; # pin no:  1
+place_pad -row IO_SOUTH -location [expr {$southStart +  1*$southPitch}] "pad_vddio1"    ; # pin no:  2
+place_pad -row IO_SOUTH -location [expr {$southStart +  2*$southPitch}] {gen_gpio_pad\[0\].pad_gpio_io} ; # pin no:  3
+place_pad -row IO_SOUTH -location [expr {$southStart +  3*$southPitch}] {gen_gpio_pad\[1\].pad_gpio_io} ; # pin no:  4
+place_pad -row IO_SOUTH -location [expr {$southStart +  4*$southPitch}] {gen_gpio_pad\[2\].pad_gpio_io} ; # pin no:  5
+place_pad -row IO_SOUTH -location [expr {$southStart +  5*$southPitch}] {gen_gpio_pad\[3\].pad_gpio_io} ; # pin no:  6
+place_pad -row IO_SOUTH -location [expr {$southStart +  6*$southPitch}] {gen_gpio_pad\[4\].pad_gpio_io} ; # pin no:  7
+place_pad -row IO_SOUTH -location [expr {$southStart +  7*$southPitch}] {gen_gpio_pad\[5\].pad_gpio_io} ; # pin no:  8
+place_pad -row IO_SOUTH -location [expr {$southStart +  8*$southPitch}] {gen_gpio_pad\[6\].pad_gpio_io} ; # pin no:  9
+place_pad -row IO_SOUTH -location [expr {$southStart +  9*$southPitch}] {gen_gpio_pad\[7\].pad_gpio_io} ; # pin no: 10
+place_pad -row IO_SOUTH -location [expr {$southStart + 10*$southPitch}] "pad_vssio4"    ; # pin no: 11 (freed gpio8-11 -> power)
+place_pad -row IO_SOUTH -location [expr {$southStart + 11*$southPitch}] "pad_vddio4"    ; # pin no: 12
+place_pad -row IO_SOUTH -location [expr {$southStart + 12*$southPitch}] "pad_vss4"      ; # pin no: 13
+place_pad -row IO_SOUTH -location [expr {$southStart + 13*$southPitch}] "pad_vdd4"      ; # pin no: 14
+place_pad -row IO_SOUTH -location [expr {$southStart + 14*$southPitch}] "pad_vss1"      ; # pin no: 15
+place_pad -row IO_SOUTH -location [expr {$southStart + 15*$southPitch}] "pad_vdd1"      ; # pin no: 16
 
 ##########################################################################
-# Edge: RIGHT (bottom to top)                                            #
+# Edge: RIGHT (bottom to top)  — freed gpio12-23 -> 12 power pads       #
 ##########################################################################
 set eastSpan  [expr {$chipH - 2*$cornerToPad - $padW}]
 set eastPitch [expr {floor($eastSpan / double($numPadsPerEdge - 1))}]
 set eastStart $cornerToPad
 
-place_pad -row IO_EAST  -location [expr {$eastStart +  0*$eastPitch}] "pad_vssio2"       ; # pin no:  1
-place_pad -row IO_EAST  -location [expr {$eastStart +  1*$eastPitch}] "pad_vddio2"       ; # pin no:  2
-place_pad -row IO_EAST  -location [expr {$eastStart +  2*$eastPitch}] "pad_gpio12_io"    ; # pin no:  3
-place_pad -row IO_EAST  -location [expr {$eastStart +  3*$eastPitch}] "pad_gpio13_io"    ; # pin no:  4
-place_pad -row IO_EAST  -location [expr {$eastStart +  4*$eastPitch}] "pad_gpio14_io"    ; # pin no:  5
-place_pad -row IO_EAST  -location [expr {$eastStart +  5*$eastPitch}] "pad_gpio15_io"    ; # pin no:  6
-place_pad -row IO_EAST  -location [expr {$eastStart +  6*$eastPitch}] "pad_gpio16_io"    ; # pin no:  7
-place_pad -row IO_EAST  -location [expr {$eastStart +  7*$eastPitch}] "pad_gpio17_io"    ; # pin no:  8
-place_pad -row IO_EAST  -location [expr {$eastStart +  8*$eastPitch}] "pad_gpio18_io"    ; # pin no:  9
-place_pad -row IO_EAST  -location [expr {$eastStart +  9*$eastPitch}] "pad_gpio19_io"    ; # pin no: 10
-place_pad -row IO_EAST  -location [expr {$eastStart + 10*$eastPitch}] "pad_gpio20_io"    ; # pin no: 11
-place_pad -row IO_EAST  -location [expr {$eastStart + 11*$eastPitch}] "pad_gpio21_io"    ; # pin no: 12
-place_pad -row IO_EAST  -location [expr {$eastStart + 12*$eastPitch}] "pad_gpio22_io"    ; # pin no: 13
-place_pad -row IO_EAST  -location [expr {$eastStart + 13*$eastPitch}] "pad_gpio23_io"    ; # pin no: 14
-place_pad -row IO_EAST  -location [expr {$eastStart + 14*$eastPitch}] "pad_vss2"         ; # pin no: 15
-place_pad -row IO_EAST  -location [expr {$eastStart + 15*$eastPitch}] "pad_vdd2"         ; # pin no: 16
+place_pad -row IO_EAST  -location [expr {$eastStart +  0*$eastPitch}] "pad_vssio2"      ; # pin no:  1
+place_pad -row IO_EAST  -location [expr {$eastStart +  1*$eastPitch}] "pad_vddio2"      ; # pin no:  2
+place_pad -row IO_EAST  -location [expr {$eastStart +  2*$eastPitch}] "pad_vssio5"      ; # pin no:  3 (freed gpio12-23 -> power)
+place_pad -row IO_EAST  -location [expr {$eastStart +  3*$eastPitch}] "pad_vddio5"      ; # pin no:  4
+place_pad -row IO_EAST  -location [expr {$eastStart +  4*$eastPitch}] "pad_vss5"        ; # pin no:  5
+place_pad -row IO_EAST  -location [expr {$eastStart +  5*$eastPitch}] "pad_vdd5"        ; # pin no:  6
+place_pad -row IO_EAST  -location [expr {$eastStart +  6*$eastPitch}] "pad_vssio6"      ; # pin no:  7
+place_pad -row IO_EAST  -location [expr {$eastStart +  7*$eastPitch}] "pad_vddio6"      ; # pin no:  8
+place_pad -row IO_EAST  -location [expr {$eastStart +  8*$eastPitch}] "pad_vss6"        ; # pin no:  9
+place_pad -row IO_EAST  -location [expr {$eastStart +  9*$eastPitch}] "pad_vdd6"        ; # pin no: 10
+place_pad -row IO_EAST  -location [expr {$eastStart + 10*$eastPitch}] "pad_vssio7"      ; # pin no: 11
+place_pad -row IO_EAST  -location [expr {$eastStart + 11*$eastPitch}] "pad_vddio7"      ; # pin no: 12
+place_pad -row IO_EAST  -location [expr {$eastStart + 12*$eastPitch}] "pad_vss7"        ; # pin no: 13
+place_pad -row IO_EAST  -location [expr {$eastStart + 13*$eastPitch}] "pad_vdd7"        ; # pin no: 14
+place_pad -row IO_EAST  -location [expr {$eastStart + 14*$eastPitch}] "pad_vss2"        ; # pin no: 15
+place_pad -row IO_EAST  -location [expr {$eastStart + 15*$eastPitch}] "pad_vdd2"        ; # pin no: 16
 
 ##########################################################################
-# Edge: TOP (right to left)                                              #
+# Edge: TOP (right to left)  — freed gpio24-31 -> 8 power pads          #
 ##########################################################################
 set northSpan  [expr {$chipW - 2*$cornerToPad - $padW}]
 set northPitch [expr {floor($northSpan / double($numPadsPerEdge - 1))}]
 set northStart [expr {$chipW - $cornerToPad - $padW}]
 
-place_pad -row IO_NORTH -location [expr {$northStart -  0*$northPitch}] "pad_vssio3"          ; # pin no:  1
-place_pad -row IO_NORTH -location [expr {$northStart -  1*$northPitch}] "pad_vddio3"          ; # pin no:  2
-place_pad -row IO_NORTH -location [expr {$northStart -  2*$northPitch}] "pad_gpio24_io"       ; # pin no:  3
-place_pad -row IO_NORTH -location [expr {$northStart -  3*$northPitch}] "pad_gpio25_io"       ; # pin no:  4
-place_pad -row IO_NORTH -location [expr {$northStart -  4*$northPitch}] "pad_gpio26_io"       ; # pin no:  5
-place_pad -row IO_NORTH -location [expr {$northStart -  5*$northPitch}] "pad_gpio27_io"       ; # pin no:  6
-place_pad -row IO_NORTH -location [expr {$northStart -  6*$northPitch}] "pad_gpio28_io"       ; # pin no:  7
-place_pad -row IO_NORTH -location [expr {$northStart -  7*$northPitch}] "pad_gpio29_io"       ; # pin no:  8
-place_pad -row IO_NORTH -location [expr {$northStart -  8*$northPitch}] "pad_gpio30_io"       ; # pin no:  9
-place_pad -row IO_NORTH -location [expr {$northStart -  9*$northPitch}] "pad_gpio31_io"       ; # pin no: 10
-place_pad -row IO_NORTH -location [expr {$northStart - 10*$northPitch}] "pad_unused0_o"       ; # pin no: 11
-place_pad -row IO_NORTH -location [expr {$northStart - 11*$northPitch}] "pad_unused1_o"       ; # pin no: 12
-place_pad -row IO_NORTH -location [expr {$northStart - 12*$northPitch}] "pad_unused2_o"       ; # pin no: 13
-place_pad -row IO_NORTH -location [expr {$northStart - 13*$northPitch}] "pad_unused3_o"       ; # pin no: 14
-place_pad -row IO_NORTH -location [expr {$northStart - 14*$northPitch}] "pad_vss3"            ; # pin no: 15
-place_pad -row IO_NORTH -location [expr {$northStart - 15*$northPitch}] "pad_vdd3"            ; # pin no: 16
+place_pad -row IO_NORTH -location [expr {$northStart -  0*$northPitch}] "pad_vssio3"    ; # pin no:  1
+place_pad -row IO_NORTH -location [expr {$northStart -  1*$northPitch}] "pad_vddio3"    ; # pin no:  2
+place_pad -row IO_NORTH -location [expr {$northStart -  2*$northPitch}] "pad_vssio8"    ; # pin no:  3 (freed gpio24-31 -> power)
+place_pad -row IO_NORTH -location [expr {$northStart -  3*$northPitch}] "pad_vddio8"    ; # pin no:  4
+place_pad -row IO_NORTH -location [expr {$northStart -  4*$northPitch}] "pad_vss8"      ; # pin no:  5
+place_pad -row IO_NORTH -location [expr {$northStart -  5*$northPitch}] "pad_vdd8"      ; # pin no:  6
+place_pad -row IO_NORTH -location [expr {$northStart -  6*$northPitch}] "pad_vssio9"    ; # pin no:  7
+place_pad -row IO_NORTH -location [expr {$northStart -  7*$northPitch}] "pad_vddio9"    ; # pin no:  8
+place_pad -row IO_NORTH -location [expr {$northStart -  8*$northPitch}] "pad_vss9"      ; # pin no:  9
+place_pad -row IO_NORTH -location [expr {$northStart -  9*$northPitch}] "pad_vdd9"      ; # pin no: 10
+place_pad -row IO_NORTH -location [expr {$northStart - 10*$northPitch}] "pad_unused0_o" ; # pin no: 11
+place_pad -row IO_NORTH -location [expr {$northStart - 11*$northPitch}] "pad_unused1_o" ; # pin no: 12
+place_pad -row IO_NORTH -location [expr {$northStart - 12*$northPitch}] "pad_unused2_o" ; # pin no: 13
+place_pad -row IO_NORTH -location [expr {$northStart - 13*$northPitch}] "pad_unused3_o" ; # pin no: 14
+place_pad -row IO_NORTH -location [expr {$northStart - 14*$northPitch}] "pad_vss3"      ; # pin no: 15
+place_pad -row IO_NORTH -location [expr {$northStart - 15*$northPitch}] "pad_vdd3"      ; # pin no: 16
 
 # Fill in the rest of the padring
 place_corners $iocorner
@@ -154,6 +154,7 @@ connect_by_abutment
 # Bondpad as separate cell placed in OpenROAD:
 # place the bonding pad relative to the IO cell
 place_bondpad -bond $bondPadCell -offset {5.0 -70.0} pad_*
+place_bondpad -bond $bondPadCell -offset {5.0 -70.0} gen_gpio_pad*
 
 # remove rows created by via make_io_sites as they are no longer needed
 remove_io_rows
