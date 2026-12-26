@@ -8,7 +8,8 @@
 
 # Toolchain
 RISCV_XLEN    ?= 32
-RISCV_MARCH   ?= rv$(RISCV_XLEN)i_zicsr
+# The core has the M extension by default; use rv32i_zicsr for a chip built with CUSTOM_RV32M=0.
+RISCV_MARCH   ?= rv$(RISCV_XLEN)im_zicsr
 RISCV_MABI    ?= ilp32
 RISCV_PREFIX  ?= riscv64-unknown-elf-
 RISCV_CC      ?= $(RISCV_PREFIX)gcc
@@ -24,7 +25,7 @@ RISCV_STRIP   ?= $(RISCV_PREFIX)strip
 RISCV_FLAGS ?= -march=$(RISCV_MARCH) -mabi=$(RISCV_MABI) -mcmodel=medany \
 	-static -std=gnu99 -Os -nostdlib -fno-builtin -ffreestanding
 RISCV_CCFLAGS ?= $(RISCV_FLAGS) -Iinclude -I$(INCDIR) -I$(CURDIR)
-RISCV_LDFLAGS ?= -static -nostartfiles -lm -lgcc $(RISCV_FLAGS)
+RISCV_LDFLAGS ?= -static -nostartfiles -lgcc $(RISCV_FLAGS)
 
 
 # Directory defaults

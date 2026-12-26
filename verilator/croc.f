@@ -168,6 +168,7 @@
 ../rtl/gpio/gpio_reg_pkg.sv
 ../rtl/clint/clint_reg_pkg.sv
 ../rtl/obi_timer/obi_timer_reg_pkg.sv
+../rtl/vlsiffra/cve2_mult17_signed.sv
 ../rtl/core_wrap.sv
 ../rtl/bootrom/bootrom.sv
 ../rtl/soc_ctrl/soc_ctrl_regs.sv
@@ -179,6 +180,8 @@
 ../rtl/user_domain.sv
 ../rtl/croc_soc.sv
 ../rtl/croc_chip.sv
+../rtl/vlsiffra/vlsiffra_mult16u.v
+../rtl/vlsiffra/vlsiffra_add34u.v
 ../rtl/test/tb_croc_pkg.sv
 ../rtl/test/croc_vip.sv
 ../rtl/test/tb_croc_soc.sv

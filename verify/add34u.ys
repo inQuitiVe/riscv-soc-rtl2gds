@@ -1,0 +1,16 @@
+# Proves that the generated Han-Carlson adder equals a + b for every input.
+#   yosys -Q verify/add34u.ys           (from the repository root)
+read_verilog rtl/vlsiffra/vlsiffra_add34u.v
+rename vlsiffra_add34u gate
+read_verilog <<EOT
+module gold(input [33:0] a, b, output [33:0] o);
+  assign o = a + b;
+endmodule
+EOT
+proc
+flatten
+equiv_make gold gate equiv
+hierarchy -top equiv
+opt_clean
+equiv_simple -undef
+equiv_status -assert

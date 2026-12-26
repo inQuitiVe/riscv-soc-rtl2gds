@@ -38,6 +38,8 @@ sources:
     # RTL
   - target: not(netlist_yosys)
     files:
+      # Level 0
+      - rtl/vlsiffra/cve2_mult17_signed.sv
       # Level 1
       - rtl/core_wrap.sv
       - rtl/bootrom/bootrom.sv
@@ -62,6 +64,14 @@ sources:
   - target: netlist_yosys
     files:
       - yosys/out/netlist_debug.v
+
+  # Generated netlists of the arithmetic units (Booth/Dadda multiplier, Han-Carlson adder).
+  # yosys-slang cannot read Verilog written by Yosys, so yosys_synthesis.tcl loads them
+  # with read_verilog and they stay out of the synthesis file list.
+  - target: all(any(verilator, fpga), not(netlist_yosys))
+    files:
+      - rtl/vlsiffra/vlsiffra_mult16u.v
+      - rtl/vlsiffra/vlsiffra_add34u.v
 
   - target: any(simulation, verilator)
     files:

@@ -11,7 +11,7 @@
 # This file provides:
 # - Vector table at 0x1000_0000 (j _start + function pointers for
 #   exception/interrupt handlers read by the bootrom trap handler)
-# - _start: set SP and GP, then tail-call main
+# - _start: set GP and SP, then tail-call main
 # - Weak default handlers (just ret)
 
 # ==================================================================
@@ -33,11 +33,12 @@
 .globl _start
 .section .text._start
 _start:
-  la      sp, __stack_pointer$
+  # gp comes first: the linker may turn any later address load into one relative to gp
   .option push
   .option norelax
   la      gp, __global_pointer$
   .option pop
+  la      sp, __stack_pointer$
   tail    main
 
 # ==================================================================

@@ -392,6 +392,7 @@ if {[catch { vlog -incr -sv \
     "+incdir+$ROOT/rtl/common_cells/include" \
     "+incdir+$ROOT/rtl/idma/include" \
     "+incdir+$ROOT/rtl/obi/include" \
+    "$ROOT/rtl/vlsiffra/cve2_mult17_signed.sv" \
     "$ROOT/rtl/core_wrap.sv" \
     "$ROOT/rtl/bootrom/bootrom.sv" \
     "$ROOT/rtl/soc_ctrl/soc_ctrl_regs.sv" \
@@ -418,6 +419,23 @@ if {[catch { vlog -incr -sv \
     "+incdir+$ROOT/rtl/idma/include" \
     "+incdir+$ROOT/rtl/obi/include" \
     "$ROOT/rtl/croc_chip.sv" \
+}]} {return 1}
+
+# Package(croc_soc) Target(all(any(verilator, fpga), not(netlist_yosys)))
+if {[catch { vlog -incr -sv \
+    -svinputport=compat \
+    "+define+TARGET_RTL" \
+    "+define+TARGET_SIMULATION" \
+    "+define+TARGET_VERILATOR" \
+    "+define+TARGET_VSIM" \
+    "+define+SYNTHESIS" \
+    "+define+SIMULATION" \
+    "+incdir+$ROOT/rtl/apb/include" \
+    "+incdir+$ROOT/rtl/common_cells/include" \
+    "+incdir+$ROOT/rtl/idma/include" \
+    "+incdir+$ROOT/rtl/obi/include" \
+    "$ROOT/rtl/vlsiffra/vlsiffra_mult16u.v" \
+    "$ROOT/rtl/vlsiffra/vlsiffra_add34u.v" \
 }]} {return 1}
 
 # Package(croc_soc) Target(any(simulation, verilator))

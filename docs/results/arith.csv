@@ -1,0 +1,9 @@
+name,ARITH_PASS,adder,multiplier,cells,area_um2,slack_ns
+booth_inferred_adder_inferred_multiplier,booth,inferred,inferred,17346,270557,3.87
+booth_inferred_adder_generated_multiplier,booth,inferred,generated,17310,270743,2.89
+booth_generated_adder_inferred_multiplier,booth,generated,inferred,17477,272103,3.94
+booth_generated_adder_generated_multiplier,booth,generated,generated,17280,271633,3.19
+alumacc_inferred_adder_inferred_multiplier,alumacc,inferred,inferred,17472,273305,4.52
+alumacc_inferred_adder_generated_multiplier,alumacc,inferred,generated,17295,272158,2.66
+alumacc_generated_adder_inferred_multiplier,alumacc,generated,inferred,17773,276159,4.3
+alumacc_generated_adder_generated_multiplier,alumacc,generated,generated,17352,272172,2.9

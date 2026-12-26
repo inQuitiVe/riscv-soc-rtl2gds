@@ -103,7 +103,17 @@ module cve2_alu #(
   end
 
   // actual adder
+`ifdef CUSTOM_INFERRED_ADDER
   assign adder_result_ext_o = $unsigned(adder_in_a) + $unsigned(adder_in_b);
+`else
+  // 34-bit Han-Carlson adder. The extra bit keeps the carry-out in adder_result_ext_o[33],
+  // which the multi-cycle multiplier and the divider use.
+  vlsiffra_add34u u_alu_adder (
+    .a ( {1'b0, adder_in_a} ),
+    .b ( {1'b0, adder_in_b} ),
+    .o ( adder_result_ext_o )
+  );
+`endif
 
   assign adder_result       = adder_result_ext_o[32:1];
 

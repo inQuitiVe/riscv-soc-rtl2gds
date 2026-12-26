@@ -267,8 +267,19 @@ module cve2_multdiv_fast #(
     // 1. The 2 MSBs of the multiplicants are always equal, and
     // 2. The 16 MSBs of the addend (accum[33:18]) are always equal.
     // Thus, it is safe to ignore mac_res_ext[34].
+`ifdef CUSTOM_INFERRED_MULTIPLIER
     assign mac_res_signed =
         $signed({sign_a, mult_op_a}) * $signed({sign_b, mult_op_b}) + $signed(accum);
+`else
+    // Booth/Dadda multiplier with sign correction; the accumulator is added behind it.
+    logic [33:0] product;
+    cve2_mult17_signed u_mult17 (
+      .a ( {sign_a, mult_op_a} ),
+      .b ( {sign_b, mult_op_b} ),
+      .p ( product             )
+    );
+    assign mac_res_signed = $signed(product) + $signed(accum);
+`endif
     assign mac_res_ext    = $unsigned(mac_res_signed);
     assign mac_res        = mac_res_ext[33:0];
 
